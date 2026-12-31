@@ -1,0 +1,6 @@
+code 1 p95_s median 0.037 paired differences [0.037, 0.0624, 0.0743, 0.0082, 0.0139]
+code 1 p99_s median 0.3051 paired differences [0.3364, 0.2654, 0.4117, 0.3051, 0.1976]
+conv 0.3 p95_s median -0.0713 paired differences [-0.0473, -0.0914, -0.0866, -0.0713, -0.0553]
+conv 0.3 p99_s median -0.2276 paired differences [-0.1451, -0.2623, -0.3457, -0.2153, -0.2276]
+conv 0.4 p95_s median -0.4848 paired differences [-0.4805, -0.4019, -0.5028, -0.4848, -0.5583]
+conv 0.4 p99_s median -1.1631 paired differences [-1.2119, -0.7578, -1.9461, -1.1631, -1.1307]

@@ -1,0 +1,12 @@
+code 0.6 p95_s pred-JSQ ms 44.28 pred wins 0 pool-JSQ ms -114.2 pool beats both 5
+code 0.6 p99_s pred-JSQ ms 288.0 pred wins 0 pool-JSQ ms -477.78 pool beats both 5
+code 0.75 p95_s pred-JSQ ms 43.37 pred wins 1 pool-JSQ ms -251.31 pool beats both 4
+code 0.75 p99_s pred-JSQ ms 330.76 pred wins 0 pool-JSQ ms -1270.42 pool beats both 5
+code 0.9 p95_s pred-JSQ ms -71.18 pred wins 3 pool-JSQ ms -627.38 pool beats both 4
+code 0.9 p99_s pred-JSQ ms 170.73 pred wins 2 pool-JSQ ms -2885.99 pool beats both 5
+conv 0.6 p95_s pred-JSQ ms -40.05 pred wins 5 pool-JSQ ms -159.7 pool beats both 5
+conv 0.6 p99_s pred-JSQ ms -111.9 pred wins 5 pool-JSQ ms -361.1 pool beats both 5
+conv 0.75 p95_s pred-JSQ ms -161.5 pred wins 5 pool-JSQ ms -670.7 pool beats both 5
+conv 0.75 p99_s pred-JSQ ms -405.37 pred wins 5 pool-JSQ ms -1187.57 pool beats both 5
+conv 0.9 p95_s pred-JSQ ms -417.64 pred wins 5 pool-JSQ ms -1930.06 pool beats both 5
+conv 0.9 p99_s pred-JSQ ms -917.39 pred wins 5 pool-JSQ ms -4051.41 pool beats both 5
