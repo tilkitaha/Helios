@@ -71,3 +71,6 @@ is a hypothetical incremental cost. No hardware measurements. Repeated
 loads are dependent. Two runs matched byte for byte, 21 tests passed.
 Next separate worker occupancy from a serialized dispatcher and compare
 at the same arrival rates, tracking coordinator wait and saturation.
+
+Published and verified https://www.linkedin.com/feed/update/urn:li:activity:7545036631599112192/
+Evidence https://github.com/tilkitaha/Helios/tree/61a5bc79b3536cd31b98d0f54966dd255f4fd3a7
