@@ -1,4 +1,7 @@
 # HELIOS | Tilki Lab
+
+[New holdout study](PROGRESS.md) · [150 scenarios](holdout.csv) · [Reproduction steps](#04--later-trace-windows-and-dispatch-overhead)
+
 ### Scheduling LLM inference across 16 simulated workers
 
 Does estimating the work left in each queue improve tail latency? HELIOS
@@ -27,10 +30,11 @@ workload. Negative means faster. Replaying ten windows at three loads gives
 
 ### Reproduce the comparison
 
-Use Python 3.11+ from the repository root. The first command downloads
-the trace excerpts and checks their hashes. All subsequent steps run offline.
+Use Python 3.11+ from the repository root. The first two commands download
+the trace excerpts and check their hashes. All subsequent steps run offline.
 
     python fetch_data.py
+    python holdout.py --download > holdout.txt
     python -m unittest -v
     python matched.py > matched.txt
     python validate_matched.py
@@ -118,3 +122,29 @@ tracks simulator completion events. Workers cannot skip requests. Dispatch
 is instantaneous and all workers are interchangeable. Central coordination
 costs, locality, batching and actual GPU timings remain unmodeled. The 30
 window/load combinations reuse 400,000 requests and are dependent.
+
+## 0.4 • Later trace windows and dispatch overhead
+
+Run from the root using Python 3.11+.
+
+    python fetch_data.py
+    python holdout.py --download > holdout.txt
+    python -m unittest -v
+    git diff --exit-code -- holdout.csv holdout.txt
+
+The first two steps retrieve missing data only. With the inputs present,
+`python holdout.py` reproduces the experiment offline. The later files
+contain the unchanged header and rows 250001–450000 of each linked Azure
+release under the same license. See [input checksums](later.sha256).
+The original datasets, training cutoff, rate model and policies are frozen.
+Each workload has five new consecutive 40k windows. Windows start empty
+and repeat at 60%, 75% and 90% offered load, excluding overhead. These
+30 comparisons share observations and are not independent trials.
+
+[Results](holdout.csv) report completion quantiles in seconds. The two
+per-worker policies are fixed within each window/load. Only shared FIFO
+pays an incremental 0, 1, 5, 10 or 25 ms per request while occupying the
+assigned worker. These are hypothetical stress levels. The experiment
+does not measure hardware latency or model a serialized coordinator.
+[Summary](holdout.txt) ends with delay in ms followed by the number of
+strict wins against both alternatives for P95 and P99 respectively.

@@ -50,3 +50,24 @@ an ideal zero-overhead queue. No measured hardware or power results.
 Next freeze the comparison on unseen rows 250001–450000 per trace,
 using the same training data and load levels. Report exceptions separately.
 Test shared dispatch overhead sensitivity before generalizing.
+
+## 2027-01-02 • 0.4
+Replayed 400,000 later requests with frozen training and matched loads.
+Each line gives shared FIFO wins over both shortest queue and predicted
+routing out of 30 window/load combinations, with added worker time.
+
+| Extra ms | P95 wins | P99 wins |
+|---:|---:|---:|
+| 0 | 27 | 30 |
+| 1 | 26 | 30 |
+| 5 | 24 | 30 |
+| 10 | 24 | 28 |
+| 25 | 17 | 24 |
+
+At zero overhead, P95 misses were code window starting at row 290001
+at 90% and row 330001 at 75% and 90%. From 0 to 25 ms, code wins fell
+from 12 to 5 of 15 and conversation from 15 to 12 of 15. Worker time
+is a hypothetical incremental cost. No hardware measurements. Repeated
+loads are dependent. Two runs matched byte for byte, 21 tests passed.
+Next separate worker occupancy from a serialized dispatcher and compare
+at the same arrival rates, tracking coordinator wait and saturation.
